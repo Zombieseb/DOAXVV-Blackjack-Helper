@@ -142,3 +142,4 @@ templates/*/*.png
 ## Aviso
 
 Proyecto educativo y de experimentación con visión artificial. No interactúa con la memoria ni los archivos del juego. Revisa siempre los términos de servicio de cualquier plataforma o juego antes de usar herramientas externas.
+"# DOAXVV-Blackjack-Helper" 
