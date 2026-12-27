@@ -1,0 +1,17 @@
+
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Historial personal de partidas
+historial_partidas.csv
+
+# Plantillas capturadas localmente
+templates/*/*.png
+!templates/*/.gitkeep
+
+build/
+dist/
+*.spec

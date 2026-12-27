@@ -137,7 +137,6 @@ El asistente **no altera la estrategia matemática básica S17** basándose en m
 .
 ├── blackjack_doaxvv.py      # Script principal
 ├── README.md                # Esta guía (ES / EN)
-├── doaxvv_config.json       # Coordenadas normalizadas (se genera al calibrar)
 ├── historial_partidas.csv   # Registro persistente de rondas y resultados
 └── templates/
     ├── dealer/              # Plantillas de cartas del dealer
@@ -323,7 +322,6 @@ The assistant **does not alter mathematically optimal S17 basic strategy** based
 .
 ├── blackjack_doaxvv.py      # Main script
 ├── README.md                # This guide (ES / EN)
-├── doaxvv_config.json       # Normalized coordinates (generated on calibration)
 ├── historial_partidas.csv   # Persistent round & outcome log
 └── templates/
     ├── dealer/              # Dealer card templates
