@@ -1,6 +1,6 @@
 # DOAXVV Blackjack Helper
 
-<p align="center"> <b>Idioma / Language:</b>   <a href="#es">🇪🇸 Español</a>  |  <a href="#en">🇬🇧 English</a> </p>
+<p align="center"> <b>Idioma / Language:</b> &nbsp; <a href="#es">🇪🇸 Español</a> &nbsp;|&nbsp; <a href="#en">🇬🇧 English</a> </p>
 
 ---
 
@@ -52,11 +52,14 @@ Asistente en tiempo real por visión artificial (OpenCV + captura de pantalla) p
 * Juego configurado en modo **Ventana** o **Sin bordes (*Borderless*)** (en pantalla completa exclusiva, `mss` puede capturar en negro).
 
 ```powershell
-# Instalar dependencias
+# Instalar dependencias desde requirements.txt
+pip install -r requirements.txt
+
+# Alternativa directa
 pip install mss opencv-python numpy
 
 # Alternativa en Windows si 'pip' no está en el PATH
-py -m pip install mss opencv-python numpy
+py -m pip install -r requirements.txt
 ```
 
 > **Nota sobre monitores:** el script viene con `MONITOR_INDEX = 2` (monitor secundario). Si juegas en un solo monitor o en el principal, cámbialo a `MONITOR_INDEX = 1` en la parte superior de `blackjack_doaxvv.py`.
@@ -136,8 +139,11 @@ El asistente **no altera la estrategia matemática básica S17** basándose en m
 ```text
 .
 ├── blackjack_doaxvv.py      # Script principal
+├── doaxvv_config.json       # Coordenadas base normalizadas (editables al calibrar)
+├── requirements.txt         # Dependencias de Python
 ├── README.md                # Esta guía (ES / EN)
-├── historial_partidas.csv   # Registro persistente de rondas y resultados
+├── .gitignore               # Exclusiones locales de Git
+├── historial_partidas.csv   # Generado localmente (ignorado por Git)
 └── templates/
     ├── dealer/              # Plantillas de cartas del dealer
     ├── player/              # Plantillas de tus cartas (P2)
@@ -160,21 +166,33 @@ El asistente **no altera la estrategia matemática básica S17** basándose en m
 
 ### `.gitignore` sugerido para GitHub
 
-Si subes el proyecto a GitHub y no quieres incluir tu calibración local, plantillas capturadas ni tu historial personal:
+El repositorio conserva `doaxvv_config.json` como coordenadas base e ignora caché, historial personal, plantillas locales y archivos temporales de empaquetado:
 
 ```gitignore
 __pycache__/
 *.pyc
-doaxvv_config.json
+*.pyo
+.venv/
+venv/
+
+# Historial personal de partidas
 historial_partidas.csv
+
+# Plantillas capturadas localmente
 templates/*/*.png
 !templates/*/.gitkeep
+
+build/
+dist/
+*.spec
 ```
 
 [↑ Volver al índice](#es)
 
 ### Hoja de ruta (posibles mejoras)
 
+* Interfaz gráfica en `CustomTkinter` con modo *overlay* compacto (para un solo monitor), calibración con imagen de prueba y soporte multilenguaje (`ES / EN`, con `JA / ZH` planeados).
+* Empaquetado a ejecutable (`.exe`) para Windows.
 * Detección automática de fin de ronda por variación de fichas en la esquina superior derecha (`+200`, etc.) y etiqueta `BUST`.
 * Reconocimiento opcional de cartas acostadas (90°) al doblar apuesta.
 * Script de análisis (`analizar_historial.py`) con gráficos de rendimiento por `TC` y tipo de mano.
@@ -237,11 +255,14 @@ Real-time computer vision assistant (OpenCV + screen capture) for the **DEAD OR 
 * Game set to **Windowed** or **Borderless** mode (in exclusive fullscreen, `mss` may capture a black frame).
 
 ```powershell
-# Install dependencies
+# Install dependencies from requirements.txt
+pip install -r requirements.txt
+
+# Direct alternative
 pip install mss opencv-python numpy
 
 # Alternative on Windows if 'pip' is not in PATH
-py -m pip install mss opencv-python numpy
+py -m pip install -r requirements.txt
 ```
 
 > **Note about monitors:** the script defaults to `MONITOR_INDEX = 2` (secondary monitor). If you play on a single or primary monitor, change it to `MONITOR_INDEX = 1` at the top of `blackjack_doaxvv.py`.
@@ -321,8 +342,11 @@ The assistant **does not alter mathematically optimal S17 basic strategy** based
 ```text
 .
 ├── blackjack_doaxvv.py      # Main script
+├── doaxvv_config.json       # Base normalized coordinates (updated on calibration)
+├── requirements.txt         # Python dependencies
 ├── README.md                # This guide (ES / EN)
-├── historial_partidas.csv   # Persistent round & outcome log
+├── .gitignore               # Local Git exclusions
+├── historial_partidas.csv   # Generated locally (ignored by Git)
 └── templates/
     ├── dealer/              # Dealer card templates
     ├── player/              # Your card templates (P2)
@@ -345,21 +369,33 @@ The assistant **does not alter mathematically optimal S17 basic strategy** based
 
 ### Suggested `.gitignore` for GitHub
 
-If you publish this repo to GitHub and want to exclude local calibration, captured templates, and personal history:
+This repository keeps `doaxvv_config.json` as baseline coordinates and ignores cache, personal history, local templates, and temporary packaging files:
 
 ```gitignore
 __pycache__/
 *.pyc
-doaxvv_config.json
+*.pyo
+.venv/
+venv/
+
+# Historial personal de partidas
 historial_partidas.csv
+
+# Plantillas capturadas localmente
 templates/*/*.png
 !templates/*/.gitkeep
+
+build/
+dist/
+*.spec
 ```
 
 [↑ Back to Table of Contents](#en)
 
 ### Roadmap (possible improvements)
 
+* `CustomTkinter` GUI with compact *overlay* mode (single-monitor friendly), test-image calibration, and multi-language support (`ES / EN`, with `JA / ZH` planned).
+* Packaged Windows executable (`.exe`).
 * Automatic end-of-round detection via chip delta in the top-right corner (`+200`, etc.) and `BUST` label.
 * Optional recognition of 90° rotated cards on `Double Down`.
 * Analysis script (`analizar_historial.py`) with charts of performance by `TC` and hand type.
